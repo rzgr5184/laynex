@@ -54,3 +54,8 @@ Fabric API jar'ları depoda tutulmaz; sürüm tablosundan resmi Maven / Modrinth
 ## Lisans
 
 MIT — Laynex, LaynexAPI, LaynexFPS ve bu site. Nw tarafından yazıldı.
+
+## Notlar (ek)
+
+- 1.21.11 icin Laynex/LaynexFPS/LaynexAPI, "custom": {"<mod>": "laynexapi:bootstrap"} entrypoint'i ile Fabric'in yukleme sirasina girer; laynexapi bagimliligi ve bu entrypoint sayesinde API her zaman modlardan once baslatilir.
+- 1.17.1 - 1.20.1 arasi API modulleri, 1.21.11'de eklenen bootstrap sozlesmesiyle uyumlu surumlerle degistirildi; tum 11 surum yeniden derlendi.
