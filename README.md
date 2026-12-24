@@ -8,9 +8,10 @@ Site Vercel'e olduğu gibi deploy edilir; derleme adımı yoktur.
 ## Yapı
 
 ```
-index.html            tek sayfa (Türkçe)
+index.html            tek sayfa (Türkçe) — kurulum sihirbazı: tür → sürüm → indir
 style.css             elle yazılmış stiller
-app.js                kopyala düğmeleri + nav vurgusu
+app.js                sihirbaz mantığı + kopyala düğmeleri + nav vurgusu
+data.js               sürüm/jar verisi (boyut + sha256 + indirme linkleri)
 favicon.svg
 vercel.json           Vercel ayarları (cleanUrls + cache)
 downloads/            tüm jar'lar + SHA256SUMS.txt
@@ -35,14 +36,15 @@ Fabric API jar'ları depoda tutulmaz; sürüm tablosundan resmi Maven / Modrinth
 ## Yeni sürüm / mod eklemek
 
 1. Jar'ı `downloads/` klasörüne koy (`Laynex-<mc>.jar` / `LaynexAPI-<mc>.jar` adlandırmasıyla).
-2. `SHA256SUMS.txt` dosyasını güncelle:
+2. `data.js` içindeki `versions` dizisine yeni sürümü ekle (dosya adı, boyut, sha256, fabric api bilgisi).
+3. `SHA256SUMS.txt` dosyasını güncelle:
    ```powershell
    Get-ChildItem downloads -Filter *.jar | Sort-Object Name | ForEach-Object {
      "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
    } | Set-Content downloads/SHA256SUMS.txt -Encoding utf8NoBOM
    ```
-3. `index.html` içindeki sürüm tablosuna satır ekle.
-4. Commit + push → Vercel otomatik deploy eder.
+4. `index.html` içindeki sürüm tablosuna satır ekle (referans tablo; sihirbaz `data.js`'ten beslenir).
+5. Commit + push → Vercel otomatik deploy eder.
 
 ## Notlar
 

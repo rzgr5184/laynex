@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>laynex — Fabric mod seti (Laynex, LaynexAPI, LaynexFPS)</title>
-<meta name="description" content="Laynex ailesi: dünyaya fotoğraf, GIF, MP3 çalar ve sunucu panosu yerleştiren Laynex; ESC menüsünde çalışan FPS profilleri (Patates, Hızlı, Orta, Yüksek); hepsini taşıyan LaynexAPI. Minecraft 1.17.1 – 1.21.11, Fabric.">
+<meta name="description" content="Laynex ailesi kurulum sihirbazı: Medya modu (Laynex) veya FPS modu (LaynexFPS) seç, Minecraft sürümünü seç, gerekli jar'ları ve API'leri tek listeden indir. 1.17.1 – 1.21.11, Fabric.">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,9 @@
       <span class="brand-tag">fabric suite</span>
     </a>
     <nav class="nav" aria-label="Bölümler">
+      <a href="#kurulum" data-nav="kurulum">Kurulum</a>
       <a href="#modlar">Modlar</a>
       <a href="#surumler">Sürümler</a>
-      <a href="#kurulum">Kurulum</a>
       <a href="#sss">SSS</a>
     </nav>
     <div class="header-right">
@@ -39,50 +39,96 @@
 
 <main id="top">
 
-  <!-- 00 · hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">minecraft · fabric · istemci tarafı</div>
-        <h1>Minecraft'ın içine küçük bir <span class="hl">yazılım katmanı</span>.</h1>
-        <p class="lead">
-          <b>Laynex</b> dünyaya fotoğraf, GIF, MP3 çalar ve canlı sunucu panosu yerleştirir.
-          <b>LaynexFPS</b> ESC menüsünden Patates, Hızlı, Orta, Yüksek profillerini tek tıkla uygular.
-          İkisi de <b>LaynexAPI</b> üzerinde çalışır.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#modlar">Modları gör <span class="arw">↓</span></a>
-          <a class="btn btn-ghost" href="#surumler">11 sürüm tablosu</a>
-        </div>
-        <ul class="meta-line">
-          <li>Fabric Loader 0.20.1+</li>
-          <li>Java 17 / 21</li>
-          <li>1.17.1 → 1.21.11</li>
-          <li>Telemetri yok</li>
-        </ul>
+  <!-- kurulum sihirbazi -->
+  <section class="hero wizard-hero" id="kurulum">
+    <div class="wrap">
+      <div class="eyebrow">kurulum sihirbazı · tür → sürüm → indir</div>
+      <div class="hero-head">
+        <h1>Ne kurmak istediğini seç, <span class="hl">gerisini biz getirelim.</span></h1>
+        <p class="lead">Önce mod türünü, sonra Minecraft sürümünü seç. Gereken jar'lar ve API'ler kendiliğinden listelenir; <b>LaynexAPI</b> her pakete zorunlu olarak eklenir.</p>
       </div>
 
-      <div>
-        <div class="term" aria-label="mods klasörü terminal çıktısı">
-          <div class="term-bar">
-            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot on"></span>
-            <span class="term-title">~/AppData/Roaming/.minecraft/mods — zsh</span>
-          </div>
-<pre class="term-body"><span class="t-p">$</span> ls -1 mods/ | grep -i laynex
-<span class="t-w">Laynex-1.21.11.jar</span>
-<span class="t-w">LaynexAPI-1.21.11.jar</span>
-<span class="t-w">LaynexFPS-1.21.11.jar</span>
+      <div class="wizard" id="wizard">
+        <ol class="stepper" aria-label="Adımlar">
+          <li data-step="1">
+            <span class="st-n">01</span>
+            <span class="st-t">Tür</span>
+            <span class="st-v" id="st-type">seçilmedi</span>
+          </li>
+          <li data-step="2">
+            <span class="st-n">02</span>
+            <span class="st-t">Sürüm</span>
+            <span class="st-v" id="st-ver">seçilmedi</span>
+          </li>
+          <li data-step="3">
+            <span class="st-n">03</span>
+            <span class="st-t">İndir</span>
+            <span class="st-v" id="st-count">—</span>
+          </li>
+        </ol>
 
-<span class="t-p">$</span> cat logs/latest.log <span class="t-c">| grep Laynex</span>
-<span class="t-g">[LaynexAPI]</span> LaynexAPI 1.0.0 hazır <span class="t-c">(MC 1.21.11)</span>
-<span class="t-g">[Laynex]</span>    Laynex yüklendi <span class="t-c">(Sağ Shift → menü)</span>
-<span class="t-g">[LaynexFPS]</span> LaynexFPS yüklendi <span class="t-c">(ESC → profiller)</span>
-<span class="t-p">$</span> <span class="caret"></span></pre>
-        </div>
-        <div class="stats">
-          <div class="stat"><div class="stat-n">11<span>+</span></div><div class="stat-l">desteklenen sürüm</div></div>
-          <div class="stat"><div class="stat-n">3<span> mod</span></div><div class="stat-l">tek platform</div></div>
-          <div class="stat"><div class="stat-n">0<span> kb</span></div><div class="stat-l">dış servis çağrısı</div></div>
+        <div class="wiz-body">
+          <!-- adim 1 -->
+          <div class="wiz-pane" id="pane-1">
+            <div class="wiz-q">Hangi modu kuruyorsun?</div>
+            <div class="choices" role="radiogroup" aria-label="Mod türü">
+              <button class="choice" type="button" data-type="media" role="radio" aria-checked="false">
+                <span class="ch-top"><span class="chip lime">laynex</span><span class="ch-ver">11 sürüm</span></span>
+                <strong>Medya Modu</strong>
+                <span class="ch-desc">Duvara fotoğraf, GIF, MP3 çalar ve canlı sunucu panosu yerleştir. Sağ Shift menüsü.</span>
+                <span class="ch-go">Seç <span class="arw">→</span></span>
+              </button>
+              <button class="choice" type="button" data-type="fps" role="radio" aria-checked="false">
+                <span class="ch-top"><span class="chip lime">laynexfps</span><span class="ch-ver">1.21.11</span></span>
+                <strong>FPS Modu</strong>
+                <span class="ch-desc">ESC menüsünde Patates, Hızlı, Orta, Yüksek profilleri. Canlı FPS sayacı ve ayar yedeği.</span>
+                <span class="ch-go">Seç <span class="arw">→</span></span>
+              </button>
+              <button class="choice" type="button" data-type="both" role="radio" aria-checked="false">
+                <span class="ch-top"><span class="chip">tam paket</span><span class="ch-ver">1.21.11</span></span>
+                <strong>İkisi birlikte</strong>
+                <span class="ch-desc">Laynex + LaynexFPS aynı kurulumda. Tek API, tek mods klasörü.</span>
+                <span class="ch-go">Seç <span class="arw">→</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- adim 2 -->
+          <div class="wiz-pane" id="pane-2" hidden>
+            <div class="pane-head">
+              <button class="back" type="button" data-back="1"><span class="arw">←</span> Tür değiştir</button>
+              <span class="hint" id="ver-hint"></span>
+            </div>
+            <div class="wiz-q">Hangi Minecraft sürümü?</div>
+            <div class="ver-grid" id="ver-grid" role="listbox" aria-label="Minecraft sürümü"></div>
+            <div class="ver-legend">
+              <span><i class="lg-ok"></i> seçilebilir</span>
+              <span><i class="lg-no"></i> bu tür için henüz yok</span>
+              <span>Java sürümü ve Fabric Loader 0.20.1+ gerekir</span>
+            </div>
+          </div>
+
+          <!-- adim 3 -->
+          <div class="wiz-pane" id="pane-3" hidden>
+            <div class="pane-head">
+              <button class="back" type="button" data-back="2"><span class="arw">←</span> Sürüm değiştir</button>
+              <span class="hint" id="dl-meta"></span>
+            </div>
+            <div class="wiz-q" id="dl-title">İndirilecekler</div>
+            <div class="dl-list" id="dl-list"></div>
+            <div class="dl-actions">
+              <button class="btn btn-primary" id="dl-all" type="button">Hepsini indir <span class="arw">↓</span></button>
+              <span class="dl-note" id="dl-note"></span>
+            </div>
+            <div class="mini-install">
+              <div>
+                <div class="step-idx">SON ADIM</div>
+                <p>İndirdiğin tüm jar'ları profilinindeki <code>mods</code> klasörüne kopyala, oyunu yeniden başlat. Klasör yolu:</p>
+              </div>
+              <pre class="code" data-copy="%APPDATA%\.minecraft\mods"><button class="copy" type="button">kopyala</button><span class="p">%APPDATA%</span>\.minecraft\mods</pre>
+            </div>
+            <div class="mini-controls" id="mini-controls"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -123,7 +169,7 @@
             <li>Ctrl + X ile baktığın panoyu sil</li>
           </ul>
           <div class="mod-foot">
-            <a class="dl-link plain" href="#surumler">Sürüme göre indir <span class="arw">→</span></a>
+            <a class="dl-link plain" href="#kurulum" data-pick="media">Bu modu kur <span class="arw">→</span></a>
             <span class="size">1.21.11 · 284 KB · 96597619…</span>
           </div>
         </article>
@@ -143,7 +189,7 @@
             <li>Ayarları Geri Yükle: ilk profilden önceki hâline dön</li>
           </ul>
           <div class="mod-foot">
-            <a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexFPS-1.21.11.jar" download>LaynexFPS-1.21.11.jar <span class="arw">↓</span></a>
+            <a class="dl-link plain" href="#kurulum" data-pick="fps">Bu modu kur <span class="arw">→</span></a>
             <span class="size">32 KB · fefa5e46…</span>
           </div>
         </article>
@@ -272,7 +318,7 @@
               <td class="java">17+</td>
               <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.17.1.jar" download>Laynex-1.17.1.jar <span class="arw">↓</span></a></td>
               <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.17.1.jar" download>LaynexAPI-1.17.1.jar <span class="arw">↓</span></a></td>
-              <td class="fapi"><a href="https://cdn.modrinth.com/data/P7dR8mSH/versions/0.46.1%2B1.17/fabric-api-0.46.1%2B1.17.jar" target="_blank" rel="noopener">0.46.1 · Modrinth</a></td>
+              <td class="fapi"><a href="https://cdn.modrinth.com/data/P7dR8mSH/versions/0.46.1%2B1.17/fabric-api-0.46.1%2B17.jar" target="_blank" rel="noopener">0.46.1 · Modrinth</a></td>
             </tr>
             <tr class="soon">
               <td class="mc">26.4</td>
@@ -316,53 +362,11 @@
     </div>
   </section>
 
-  <!-- 03 · kurulum -->
-  <section class="section" id="kurulum">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-idx">03</span>
-        <h2>Kurulum</h2>
-        <span class="sec-line"></span>
-        <span class="sec-note">üç adım · iki dakika</span>
-      </div>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-idx">ADIM 01</div>
-          <h3>Üç jar'ı indir</h3>
-          <p>Sürüm satırından <b>Laynex</b> ve <b>LaynexAPI</b> jar'larını, yanındaki <b>Fabric API</b> bağlantısından da destek jar'ını al.</p>
-          <pre class="code">mods/
-├─ Laynex-&lt;sürüm&gt;.jar
-├─ LaynexAPI-&lt;sürüm&gt;.jar
-└─ fabric-api-&lt;sürüm&gt;.jar</pre>
-        </div>
-
-        <div class="step">
-          <div class="step-idx">ADIM 02</div>
-          <h3>mods klasörüne at</h3>
-          <p>Oyun kapalıyken üç dosyayı profilinindeki <code>mods</code> klasörüne kopyala. FastClient, Prism gibi launcher'larda profil klasörünü kullan.</p>
-          <pre class="code" data-copy="%APPDATA%\.minecraft\mods"><button class="copy" type="button">kopyala</button><span class="c"># Windows varsayılan</span>
-<span class="p">%APPDATA%</span>\.minecraft\mods</pre>
-        </div>
-
-        <div class="step">
-          <div class="step-idx">ADIM 03</div>
-          <h3>Aç ve kullan</h3>
-          <p>Fabric Loader 0.20.1 veya üstüyle başlat. Sürüme uygun Java gereksinimini tablodan kontrol et.</p>
-          <pre class="code">Sağ Shift  → Laynex menüsü
-ESC        → LaynexFPS butonu
-Ctrl + X   → panoyu sil
-1 – 4      → FPS profili seç</pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · SSS -->
+  <!-- 03 · SSS -->
   <section class="section" id="sss">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-idx">04</span>
+        <span class="sec-idx">03</span>
         <h2>Sık sorulanlar</h2>
         <span class="sec-line"></span>
         <span class="sec-note">kısa cevaplar, uzun detay yok</span>
@@ -371,27 +375,27 @@ Ctrl + X   → panoyu sil
       <div class="faq">
         <details open>
           <summary>LaynexAPI neden zorunlu?</summary>
-          <div class="a">Laynex ve LaynexFPS sürüm farklarını LaynexAPI'nin köprüsünden okur; ikisi de <code>laynexapi &gt;= 1.0.0</code> bağımlılığını bildirir ve açılışta <code>LaynexAPI.enforce()</code> çağırır. API yoksa Fabric modu hiç başlatmaz, yarı çalışan bir mod oluşmaz.</div>
+          <div class="a">Laynex ve LaynexFPS sürüm farklarını LaynexAPI'nin köprüsünden okur; ikisi de <code>laynexapi &gt;= 1.0.0</code> bağımlılığını bildirir ve açılışta <code>LaynexAPI.enforce()</code> çağırır. API yoksa Fabric modu hiç başlatmaz, yarı çalışan bir mod oluşmaz. Sihirbaz bu yüzden LaynexAPI'yi her listeye ekler.</div>
         </details>
         <details>
-          <summary>Sürüm başına neden iki jar var?</summary>
-          <div class="a">LaynexAPI her Minecraft sürümü için ayrı derlenir (adaptör A–E). Laynex aynı kod tabanından üretilir; sadece o sürümün isim/API farklarını çeviren kurallar değişir. Bu yüzden <code>Laynex-1.20.1.jar</code> ile <code>LaynexAPI-1.20.1.jar</code> eşleşmelidir.</div>
+          <summary>FPS modu hangi sürümlerde var?</summary>
+          <div class="a">Şu an yalnızca <b>1.21.11</b>. Sihirbazda FPS veya "İkisi birlikte" seçtiğinde diğer sürümler kilitli görünür; 26.x dahil hiçbiri için henüz FPS jar'ı derlenmedi.</div>
+        </details>
+        <details>
+          <summary>Sürüm başına neden ayrı jar var?</summary>
+          <div class="a">LaynexAPI her Minecraft sürümü için ayrı derlenir (adaptör aileleri). Laynex aynı kod tabanından üretilir; sadece o sürümün isim/API farklarını çeviren kurallar değişir. Bu yüzden <code>Laynex-1.20.1.jar</code> ile <code>LaynexAPI-1.20.1.jar</code> eşleşmelidir.</div>
         </details>
         <details>
           <summary>26.1 – 26.4 neden listede yok?</summary>
-          <div class="a">Minecraft 26.x artık obfuscate edilmiyor ve render/GUI/doku katmanı değişti: <code>GuiGraphics</code> yerine <code>GuiGraphicsExtractor</code>, <code>DynamicTexture</code> yerine <code>TextureProvider</code>, yeni pipeline ve SDL girdisi. 26.x için ayrı bir port gerekiyor; bu yüzden şimdilik "yakında" olarak işaretli.</div>
+          <div class="a">Minecraft 26.x artık obfuscate edilmiyor ve render/GUI/doku katmanı değişti: <code>GuiGraphics</code> yerine <code>GuiGraphicsExtractor</code>, <code>DynamicTexture</code> yerine <code>TextureProvider</code>, yeni pipeline ve SDL girdisi. 26.x için ayrı bir port gerekiyor.</div>
         </details>
         <details>
           <summary>FPS profilleri tam olarak neyi değiştiriyor?</summary>
           <div class="a">Vanilla seçeneklerini: render ve simülasyon mesafesi, bulut durumu/mesafesi, hava yarıçapı, partikül, mipmap, anisotropic filtre, biome blend, varlık mesafesi, varlık gölgeleri, yumuşak ışık, improved transparency, chunk fade, menü bulanıklığı, view bobbing, VSync ve FPS sınırı. İlk profil uygulanmadan önce tüm değerler <code>config/laynex/laynexfps/config.json</code> içine yedeklenir.</div>
         </details>
         <details>
-          <summary>Sunucuda çalışır mı?</summary>
-          <div class="a">Evet, iki mod da tamamen istemci taraflıdır; sunucuya kurulum gerekmez. Render mesafesi gibi istemci ayarları sunucuda da geçerlidir; simülasyon mesafesi sunucunun kendi ayarına bağlıdır.</div>
-        </details>
-        <details>
-          <summary>Dosyalar nereden iniyor?</summary>
-          <div class="a">Bu sayfadaki bağlantılar doğrudan <a href="https://github.com/rzgr5184/laynex/tree/main/downloads" target="_blank" rel="noopener">GitHub deposundaki downloads klasörüne</a> gider (<code>raw.githubusercontent.com</code>). Araya kısaltıcı ya da reklam yönlendirmesi girmez. İndirdiğin dosyayı <a href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> ile doğrulayabilirsin.</div>
+          <summary>Sunucuda çalışır mı, dosyalar nereden iniyor?</summary>
+          <div class="a">İki mod da tamamen istemci taraflıdır; sunucuya kurulum gerekmez. İndirme bağlantıları doğrudan <a href="https://github.com/rzgr5184/laynex/tree/main/downloads" target="_blank" rel="noopener">GitHub deposundaki downloads klasörüne</a> gider (<code>raw.githubusercontent.com</code>); Fabric API jar'ı resmî Maven veya Modrinth bağlantısından gelir. Dosyaları <a href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> ile doğrulayabilirsin.</div>
         </details>
       </div>
     </div>
@@ -424,6 +428,7 @@ Ctrl + X   → panoyu sil
   </div>
 </footer>
 
+<script src="data.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
