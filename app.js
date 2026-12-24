@@ -283,6 +283,17 @@
     });
   });
 
+  // hızlı yol: 1.21.11 + ikisi birlikte + indir listesi
+  var quick = $("quick-both");
+  if (quick) {
+    quick.addEventListener("click", function () {
+      selectType("both");
+      var v = DATA.versions.find(function (x) { return x.mc === "1.21.11"; });
+      if (v) selectVersion(v);
+      scrollWizard();
+    });
+  }
+
   showPane(1);
 
   /* ------------------------------------------------------------

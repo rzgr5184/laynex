@@ -68,6 +68,16 @@
         </ol>
 
         <div class="wiz-body">
+          <!-- hızlı yol -->
+          <div class="quick-card" aria-label="Hızlı kurulum">
+            <div>
+              <div class="qc-eyebrow">hızlı yol · tek tıkla sihirbaz</div>
+              <div class="qc-title">En son sürüme Laynex + LaynexAPI + LaynexFPS kur</div>
+              <div class="qc-sub">Minecraft 1.21.11 · Java 21+ · 4 dosya (API + 2 mod + Fabric API) — indirme bağlantıları aşağıda listelenir.</div>
+            </div>
+            <button class="btn btn-primary" type="button" id="quick-both">Hepsini hazırla <span class="arw">↓</span></button>
+          </div>
+
           <!-- adim 1 -->
           <div class="wiz-pane" id="pane-1">
             <div class="wiz-q">Hangi modu kuruyorsun?</div>
@@ -118,6 +128,7 @@
             <div class="dl-list" id="dl-list"></div>
             <div class="dl-actions">
               <button class="btn btn-primary" id="dl-all" type="button">Hepsini indir <span class="arw">↓</span></button>
+              <a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/laynex-setup.exe" download>veya otomatik kur: laynex-setup.exe <span class="arw">↓</span></a>
               <span class="dl-note" id="dl-note"></span>
             </div>
             <div class="mini-install">
@@ -154,6 +165,26 @@
       </div>
 
       <div class="mods">
+        <article class="mod">
+          <div class="mod-top">
+            <span class="chip lime">laynex-setup</span>
+            <span class="chip">windows · exe</span>
+            <span class="mod-ver">v1.0.0</span>
+          </div>
+          <h3>Kurulum Yöneticisi</h3>
+          <p>Ayrı uygulama (Rust+egui). Launcher'ları tarar, profil ve sürümü seçtirir, modları tüm bağımlılıklarıyla indirip doğrulayıp mods klasörüne kurar.</p>
+          <ul>
+            <li>Resmî, FastClient, Prism/MultiMC, CurseForge, Modrinth, HMCL taranır</li>
+            <li>Fabric API + LaynexAPI zorunlu olarak eklenir, sha256 doğrulanır</li>
+            <li>Eski Laynex / LaynexAPI / fabric-api jar'ları otomatik kaldırılır</li>
+            <li>İndirme başarısız olursa mods klasörüne hiçbir şey yazılmaz</li>
+          </ul>
+          <div class="mod-foot">
+            <a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/laynex-setup.exe" download>laynex-setup.exe <span class="arw">↓</span></a>
+            <span class="size">4,6 MB · 23134a1f…</span>
+          </div>
+        </article>
+
         <article class="mod">
           <div class="mod-top">
             <span class="chip lime">laynex</span>
