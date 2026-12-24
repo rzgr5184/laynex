@@ -14,7 +14,7 @@ app.js                sihirbaz mantığı + kopyala düğmeleri + nav vurgusu
 data.js               sürüm/jar verisi (boyut + sha256 + indirme linkleri)
 favicon.svg
 vercel.json           Vercel ayarları (cleanUrls + cache)
-downloads/            tüm jar'lar + SHA256SUMS.txt
+downloads/            tüm jar'lar + laynex-setup.exe (kurulum yöneticisi) + SHA256SUMS.txt
 ```
 
 ## İndirme bağlantıları
