@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>laynex — Fabric mod seti (Laynex, LaynexAPI, LaynexFPS)</title>
+<meta name="description" content="Laynex ailesi: dünyaya fotoğraf, GIF, MP3 çalar ve sunucu panosu yerleştiren Laynex; ESC menüsünde çalışan FPS profilleri (Patates, Hızlı, Orta, Yüksek); hepsini taşıyan LaynexAPI. Minecraft 1.17.1 – 1.21.11, Fabric.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="laynex ana sayfa">
+      <span class="brand-mark">L</span>
+      <span>laynex<span class="brand-slash">/</span></span>
+      <span class="brand-tag">fabric suite</span>
+    </a>
+    <nav class="nav" aria-label="Bölümler">
+      <a href="#modlar">Modlar</a>
+      <a href="#surumler">Sürümler</a>
+      <a href="#kurulum">Kurulum</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div class="header-right">
+      <span class="ver-chip">MC <b>1.21.11</b> · Fabric</span>
+      <a class="gh-link" href="https://github.com/rzgr5184/laynex" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 00 · hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">minecraft · fabric · istemci tarafı</div>
+        <h1>Minecraft'ın içine küçük bir <span class="hl">yazılım katmanı</span>.</h1>
+        <p class="lead">
+          <b>Laynex</b> dünyaya fotoğraf, GIF, MP3 çalar ve canlı sunucu panosu yerleştirir.
+          <b>LaynexFPS</b> ESC menüsünden Patates, Hızlı, Orta, Yüksek profillerini tek tıkla uygular.
+          İkisi de <b>LaynexAPI</b> üzerinde çalışır.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#modlar">Modları gör <span class="arw">↓</span></a>
+          <a class="btn btn-ghost" href="#surumler">11 sürüm tablosu</a>
+        </div>
+        <ul class="meta-line">
+          <li>Fabric Loader 0.20.1+</li>
+          <li>Java 17 / 21</li>
+          <li>1.17.1 → 1.21.11</li>
+          <li>Telemetri yok</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="term" aria-label="mods klasörü terminal çıktısı">
+          <div class="term-bar">
+            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot on"></span>
+            <span class="term-title">~/AppData/Roaming/.minecraft/mods — zsh</span>
+          </div>
+<pre class="term-body"><span class="t-p">$</span> ls -1 mods/ | grep -i laynex
+<span class="t-w">Laynex-1.21.11.jar</span>
+<span class="t-w">LaynexAPI-1.21.11.jar</span>
+<span class="t-w">LaynexFPS-1.21.11.jar</span>
+
+<span class="t-p">$</span> cat logs/latest.log <span class="t-c">| grep Laynex</span>
+<span class="t-g">[LaynexAPI]</span> LaynexAPI 1.0.0 hazır <span class="t-c">(MC 1.21.11)</span>
+<span class="t-g">[Laynex]</span>    Laynex yüklendi <span class="t-c">(Sağ Shift → menü)</span>
+<span class="t-g">[LaynexFPS]</span> LaynexFPS yüklendi <span class="t-c">(ESC → profiller)</span>
+<span class="t-p">$</span> <span class="caret"></span></pre>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-n">11<span>+</span></div><div class="stat-l">desteklenen sürüm</div></div>
+          <div class="stat"><div class="stat-n">3<span> mod</span></div><div class="stat-l">tek platform</div></div>
+          <div class="stat"><div class="stat-n">0<span> kb</span></div><div class="stat-l">dış servis çağrısı</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span><b>Destek:</b> 1.17.1 → 1.21.11</span>
+      <span><b>Loader:</b> Fabric 0.20.1+</span>
+      <span><b>Çekirdek:</b> LaynexAPI 1.0.0</span>
+      <span><b>Dağıtım:</b> GitHub raw · Vercel</span>
+    </div>
+  </div>
+
+  <!-- 01 · modlar -->
+  <section class="section" id="modlar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">01</span>
+        <h2>Modlar</h2>
+        <span class="sec-line"></span>
+        <span class="sec-note">hepsi istemci tarafı — sunucuya kurulum gerekmez</span>
+      </div>
+
+      <div class="mods">
+        <article class="mod">
+          <div class="mod-top">
+            <span class="chip lime">laynex</span>
+            <span class="chip amber">LaynexAPI gerekli</span>
+            <span class="mod-ver">v1.0.0</span>
+          </div>
+          <h3>Medya panoları</h3>
+          <p>Duvara fotoğraf, GIF, MP3 çalar veya canlı sunucu panosu yerleştir. Panolar dünyayla kaydedilir; boyut değişse de yerinde kalır.</p>
+          <ul>
+            <li>Sağ Shift menüsü: Fotoğraf · GIF · Şarkı Oynatıcısı · Sunucu Bilgileri</li>
+            <li>Panoya sağ tık: oynat/duraklat, önceki, sonraki, döngü, liste</li>
+            <li>Arka planda çizim + toplu piksel aktarımı — kare düşürmez</li>
+            <li>Ctrl + X ile baktığın panoyu sil</li>
+          </ul>
+          <div class="mod-foot">
+            <a class="dl-link plain" href="#surumler">Sürüme göre indir <span class="arw">→</span></a>
+            <span class="size">1.21.11 · 284 KB · 96597619…</span>
+          </div>
+        </article>
+
+        <article class="mod">
+          <div class="mod-top">
+            <span class="chip lime">laynexfps</span>
+            <span class="chip amber">LaynexAPI gerekli</span>
+            <span class="mod-ver">v1.0.0</span>
+          </div>
+          <h3>FPS profilleri</h3>
+          <p>ESC menüsünün sağ üstüne düşen LaynexFPS butonu; dört hazır profili tek tıkla uygular. Canlı FPS sayacı, mini grafik ve ayar yedeği içerir.</p>
+          <ul>
+            <li>Patates: 2 chunk, bulut yok, partikül minimum, vsync kapalı, 260 FPS</li>
+            <li>Hızlı · Orta · Yüksek kademeleri (1–4 tuş kısayolu)</li>
+            <li>Canlı FPS sayacı + son 64 ölçümün grafiği</li>
+            <li>Ayarları Geri Yükle: ilk profilden önceki hâline dön</li>
+          </ul>
+          <div class="mod-foot">
+            <a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexFPS-1.21.11.jar" download>LaynexFPS-1.21.11.jar <span class="arw">↓</span></a>
+            <span class="size">32 KB · fefa5e46…</span>
+          </div>
+        </article>
+
+        <article class="mod">
+          <div class="mod-top">
+            <span class="chip lime">laynexapi</span>
+            <span class="chip">çekirdek</span>
+            <span class="mod-ver">v1.0.0</span>
+          </div>
+          <h3>Platform API'si</h3>
+          <p>Laynex ailesinin üzerinde durduğu çekirdek mod. Modül yaşam döngüsü, olay otobüsü, async havuzlar ve sürüm köprüsü tek yerde.</p>
+          <ul>
+            <li>Modül kaydı + öncelik sıralaması, hata izolasyonu</li>
+            <li>Olay otobüsü: board, hotspot, asset, ses, dünya değişimi</li>
+            <li>Adlandırılmış async havuzlar: board painter · asset loader · IO</li>
+            <li>Gömülü JLayer — MP3 için ek indirme gerekmez</li>
+          </ul>
+          <div class="mod-foot">
+            <a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.21.11.jar" download>LaynexAPI-1.21.11.jar <span class="arw">↓</span></a>
+            <span class="size">172 KB · d8b2c97e…</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <span><b>Zorunlu bağımlılık:</b> Laynex ve LaynexFPS, <code>fabric.mod.json</code> içinde <code>laynexapi &gt;= 1.0.0</code> ister; açılışta ayrıca <code>LaynexAPI.enforce()</code> çalışır. API yoksa mod başlamaz, net hata verir.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · sürümler -->
+  <section class="section" id="surumler">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">02</span>
+        <h2>Sürümler</h2>
+        <span class="sec-line"></span>
+        <span class="sec-note">tek kaynak · sürüm başına uyumluluk adaptörü</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Minecraft</th>
+              <th>Java</th>
+              <th>Laynex</th>
+              <th>LaynexAPI</th>
+              <th>Fabric API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mc"><span class="now"></span>1.21.11</td>
+              <td class="java">21+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.21.11.jar" download>Laynex-1.21.11.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.21.11.jar" download>LaynexAPI-1.21.11.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar" target="_blank" rel="noopener">0.141.7</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.21.9</td>
+              <td class="java">21+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.21.9.jar" download>Laynex-1.21.9.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.21.9.jar" download>LaynexAPI-1.21.9.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.134.1+1.21.9/fabric-api-0.134.1+1.21.9.jar" target="_blank" rel="noopener">0.134.1</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.21.1</td>
+              <td class="java">21+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.21.1.jar" download>Laynex-1.21.1.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.21.1.jar" download>LaynexAPI-1.21.1.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.116.19+1.21.1/fabric-api-0.116.19+1.21.1.jar" target="_blank" rel="noopener">0.116.19</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.21</td>
+              <td class="java">21+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.21.jar" download>Laynex-1.21.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.21.jar" download>LaynexAPI-1.21.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.102.0+1.21/fabric-api-0.102.0+1.21.jar" target="_blank" rel="noopener">0.102.0</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.20.6</td>
+              <td class="java">21+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.20.6.jar" download>Laynex-1.20.6.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.20.6.jar" download>LaynexAPI-1.20.6.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.100.8+1.20.6/fabric-api-0.100.8+1.20.6.jar" target="_blank" rel="noopener">0.100.8</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.20.4</td>
+              <td class="java">17+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.20.4.jar" download>Laynex-1.20.4.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.20.4.jar" download>LaynexAPI-1.20.4.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.97.3+1.20.4/fabric-api-0.97.3+1.20.4.jar" target="_blank" rel="noopener">0.97.3</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.20.1</td>
+              <td class="java">17+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.20.1.jar" download>Laynex-1.20.1.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.20.1.jar" download>LaynexAPI-1.20.1.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.13+1.20.1/fabric-api-0.92.13+1.20.1.jar" target="_blank" rel="noopener">0.92.13</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.20</td>
+              <td class="java">17+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.20.jar" download>Laynex-1.20.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.20.jar" download>LaynexAPI-1.20.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.83.0+1.20/fabric-api-0.83.0+1.20.jar" target="_blank" rel="noopener">0.83.0</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.19.2</td>
+              <td class="java">17+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.19.2.jar" download>Laynex-1.19.2.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.19.2.jar" download>LaynexAPI-1.19.2.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.77.0+1.19.2/fabric-api-0.77.0+1.19.2.jar" target="_blank" rel="noopener">0.77.0</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.18.2</td>
+              <td class="java">17+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.18.2.jar" download>Laynex-1.18.2.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.18.2.jar" download>LaynexAPI-1.18.2.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://cdn.modrinth.com/data/P7dR8mSH/versions/qk28POfr/fabric-api-0.77.0%2B1.18.2.jar" target="_blank" rel="noopener">0.77.0 · Modrinth</a></td>
+            </tr>
+            <tr>
+              <td class="mc">1.17.1</td>
+              <td class="java">17+</td>
+              <td class="dl"><a class="dl-link" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/Laynex-1.17.1.jar" download>Laynex-1.17.1.jar <span class="arw">↓</span></a></td>
+              <td class="dl"><a class="dl-link plain" href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/LaynexAPI-1.17.1.jar" download>LaynexAPI-1.17.1.jar <span class="arw">↓</span></a></td>
+              <td class="fapi"><a href="https://cdn.modrinth.com/data/P7dR8mSH/versions/0.46.1%2B1.17/fabric-api-0.46.1%2B1.17.jar" target="_blank" rel="noopener">0.46.1 · Modrinth</a></td>
+            </tr>
+            <tr class="soon">
+              <td class="mc">26.4</td>
+              <td class="java">25+</td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="fapi">—</td>
+            </tr>
+            <tr class="soon">
+              <td class="mc">26.3</td>
+              <td class="java">25+</td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="fapi">—</td>
+            </tr>
+            <tr class="soon">
+              <td class="mc">26.2</td>
+              <td class="java">25+</td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="fapi">—</td>
+            </tr>
+            <tr class="soon">
+              <td class="mc">26.1</td>
+              <td class="java">25+</td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="dl"><span class="tag-soon">yakında</span></td>
+              <td class="fapi">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span>Her satırdaki iki jar aynı sürüm için derlenmiştir; karıştırmayın.</span>
+        <span><a href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> · <a href="https://github.com/rzgr5184/laynex/tree/main/downloads" target="_blank" rel="noopener">downloads/ klasörü</a></span>
+      </div>
+
+      <div class="note">
+        <span><b>26.1 – 26.4 henüz yok.</b> Minecraft 26.x obfuscation'ı kaldırdı; render, GUI ve doku API'leri baştan değişti. Bu sürümler ayrı bir port gerektiriyor; hazır olunca yukarıdaki tabloya eklenecek.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · kurulum -->
+  <section class="section" id="kurulum">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">03</span>
+        <h2>Kurulum</h2>
+        <span class="sec-line"></span>
+        <span class="sec-note">üç adım · iki dakika</span>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-idx">ADIM 01</div>
+          <h3>Üç jar'ı indir</h3>
+          <p>Sürüm satırından <b>Laynex</b> ve <b>LaynexAPI</b> jar'larını, yanındaki <b>Fabric API</b> bağlantısından da destek jar'ını al.</p>
+          <pre class="code">mods/
+├─ Laynex-&lt;sürüm&gt;.jar
+├─ LaynexAPI-&lt;sürüm&gt;.jar
+└─ fabric-api-&lt;sürüm&gt;.jar</pre>
+        </div>
+
+        <div class="step">
+          <div class="step-idx">ADIM 02</div>
+          <h3>mods klasörüne at</h3>
+          <p>Oyun kapalıyken üç dosyayı profilinindeki <code>mods</code> klasörüne kopyala. FastClient, Prism gibi launcher'larda profil klasörünü kullan.</p>
+          <pre class="code" data-copy="%APPDATA%\.minecraft\mods"><button class="copy" type="button">kopyala</button><span class="c"># Windows varsayılan</span>
+<span class="p">%APPDATA%</span>\.minecraft\mods</pre>
+        </div>
+
+        <div class="step">
+          <div class="step-idx">ADIM 03</div>
+          <h3>Aç ve kullan</h3>
+          <p>Fabric Loader 0.20.1 veya üstüyle başlat. Sürüme uygun Java gereksinimini tablodan kontrol et.</p>
+          <pre class="code">Sağ Shift  → Laynex menüsü
+ESC        → LaynexFPS butonu
+Ctrl + X   → panoyu sil
+1 – 4      → FPS profili seç</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · SSS -->
+  <section class="section" id="sss">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">04</span>
+        <h2>Sık sorulanlar</h2>
+        <span class="sec-line"></span>
+        <span class="sec-note">kısa cevaplar, uzun detay yok</span>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>LaynexAPI neden zorunlu?</summary>
+          <div class="a">Laynex ve LaynexFPS sürüm farklarını LaynexAPI'nin köprüsünden okur; ikisi de <code>laynexapi &gt;= 1.0.0</code> bağımlılığını bildirir ve açılışta <code>LaynexAPI.enforce()</code> çağırır. API yoksa Fabric modu hiç başlatmaz, yarı çalışan bir mod oluşmaz.</div>
+        </details>
+        <details>
+          <summary>Sürüm başına neden iki jar var?</summary>
+          <div class="a">LaynexAPI her Minecraft sürümü için ayrı derlenir (adaptör A–E). Laynex aynı kod tabanından üretilir; sadece o sürümün isim/API farklarını çeviren kurallar değişir. Bu yüzden <code>Laynex-1.20.1.jar</code> ile <code>LaynexAPI-1.20.1.jar</code> eşleşmelidir.</div>
+        </details>
+        <details>
+          <summary>26.1 – 26.4 neden listede yok?</summary>
+          <div class="a">Minecraft 26.x artık obfuscate edilmiyor ve render/GUI/doku katmanı değişti: <code>GuiGraphics</code> yerine <code>GuiGraphicsExtractor</code>, <code>DynamicTexture</code> yerine <code>TextureProvider</code>, yeni pipeline ve SDL girdisi. 26.x için ayrı bir port gerekiyor; bu yüzden şimdilik "yakında" olarak işaretli.</div>
+        </details>
+        <details>
+          <summary>FPS profilleri tam olarak neyi değiştiriyor?</summary>
+          <div class="a">Vanilla seçeneklerini: render ve simülasyon mesafesi, bulut durumu/mesafesi, hava yarıçapı, partikül, mipmap, anisotropic filtre, biome blend, varlık mesafesi, varlık gölgeleri, yumuşak ışık, improved transparency, chunk fade, menü bulanıklığı, view bobbing, VSync ve FPS sınırı. İlk profil uygulanmadan önce tüm değerler <code>config/laynex/laynexfps/config.json</code> içine yedeklenir.</div>
+        </details>
+        <details>
+          <summary>Sunucuda çalışır mı?</summary>
+          <div class="a">Evet, iki mod da tamamen istemci taraflıdır; sunucuya kurulum gerekmez. Render mesafesi gibi istemci ayarları sunucuda da geçerlidir; simülasyon mesafesi sunucunun kendi ayarına bağlıdır.</div>
+        </details>
+        <details>
+          <summary>Dosyalar nereden iniyor?</summary>
+          <div class="a">Bu sayfadaki bağlantılar doğrudan <a href="https://github.com/rzgr5184/laynex/tree/main/downloads" target="_blank" rel="noopener">GitHub deposundaki downloads klasörüne</a> gider (<code>raw.githubusercontent.com</code>). Araya kısaltıcı ya da reklam yönlendirmesi girmez. İndirdiğin dosyayı <a href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> ile doğrulayabilirsin.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark">L</span><span>laynex<span class="brand-slash">/</span></span></a>
+      <p>Fabric üzerinde çalışan istemci taraflı mod seti. Nw tarafından yazıldı; kaynak kodu GitHub'da açık.</p>
+    </div>
+    <div>
+      <div class="f-label">Depo</div>
+      <div class="f-links">
+        <a href="https://github.com/rzgr5184/laynex" target="_blank" rel="noopener">github.com/rzgr5184/laynex</a>
+        <a href="https://github.com/rzgr5184/laynex/tree/main/downloads" target="_blank" rel="noopener">downloads/</a>
+        <a href="https://raw.githubusercontent.com/rzgr5184/laynex/main/downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-label">Durum</div>
+      <div class="f-note">
+        Laynex 1.0.0 · LaynexAPI 1.0.0 · LaynexFPS 1.0.0<br>
+        11 sürüm derlendi · son derleme 24.12.2026<br>
+        Bağımlılıksız statik site — framework yok.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
